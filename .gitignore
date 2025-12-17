@@ -13,6 +13,12 @@ git_commit.sh
 FOLDER_TREE.md
 
 ########################################
+# 🧰 Demo files
+/snapshots/*.json
+/snapshots/*.ndjson
+/snapshots/*.md
+
+########################################
 # 💻 IDE & Editor Configs
 ########################################
 .vscode/

@@ -1,0 +1,117 @@
+{
+  "generated_at": "2025-12-17T13:48:27.826Z",
+  "target_dir": "/Users/raymon.epping/Documents/VSC/MacOS_Environment/tfc_ec2_controller",
+  "options": {
+    "include_data": false,
+    "include_tags": true,
+    "resources_out": "/Users/raymon.epping/Documents/VSC/MacOS_Environment/project_rum/resources.ndjson"
+  },
+  "meta": {
+    "terraform_version": "1.14.2",
+    "workspace": "tfc_ec2_controller"
+  },
+  "state": {
+    "version": 4,
+    "terraform_version": "1.14.2",
+    "serial": 84,
+    "lineage": "a4cc54fc-fdfe-c2e9-434d-5e8a9b0f22be"
+  },
+  "summary": {
+    "total_resource_blocks": 24,
+    "total_instances": 28,
+    "by_type_instances": [
+      {
+        "key": "aws_route_table_association",
+        "count": 3
+      },
+      {
+        "key": "aws_subnet",
+        "count": 3
+      },
+      {
+        "key": "aws_vpc_security_group_ingress_rule",
+        "count": 3
+      },
+      {
+        "key": "aws_security_group",
+        "count": 2
+      },
+      {
+        "key": "aws_vpc_security_group_egress_rule",
+        "count": 2
+      },
+      {
+        "key": "aws_ebs_volume",
+        "count": 1
+      },
+      {
+        "key": "aws_iam_instance_profile",
+        "count": 1
+      },
+      {
+        "key": "aws_iam_role",
+        "count": 1
+      },
+      {
+        "key": "aws_iam_role_policy_attachment",
+        "count": 1
+      },
+      {
+        "key": "aws_instance",
+        "count": 1
+      },
+      {
+        "key": "aws_internet_gateway",
+        "count": 1
+      },
+      {
+        "key": "aws_lb",
+        "count": 1
+      },
+      {
+        "key": "aws_lb_listener",
+        "count": 1
+      },
+      {
+        "key": "aws_lb_target_group",
+        "count": 1
+      },
+      {
+        "key": "aws_lb_target_group_attachment",
+        "count": 1
+      },
+      {
+        "key": "aws_route",
+        "count": 1
+      },
+      {
+        "key": "aws_route_table",
+        "count": 1
+      },
+      {
+        "key": "aws_route53_record",
+        "count": 1
+      },
+      {
+        "key": "aws_volume_attachment",
+        "count": 1
+      },
+      {
+        "key": "aws_vpc",
+        "count": 1
+      }
+    ],
+    "by_provider_instances": [
+      {
+        "key": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+        "count": 28
+      }
+    ],
+    "by_mode_instances": [
+      {
+        "key": "managed",
+        "count": 28
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "tfstate-report",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "tfstate-report": "bin/tfstate-report.cjs"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "stream-json": "^1.9.1"
+  }
+}
