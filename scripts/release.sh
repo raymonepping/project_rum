@@ -73,32 +73,32 @@ parse_args() {
 
   while [[ $# -gt 0 ]]; do
     case "$1" in
-      --patch)
-        BUMP_TYPE="patch"
-        ;;
-      --minor)
-        BUMP_TYPE="minor"
-        ;;
-      --major)
-        BUMP_TYPE="major"
-        ;;
-      --dry-run)
-        DRY_RUN="true"
-        ;;
-      --init-remote)
-        INIT_REMOTE="true"
-        ;;
-      --help|-h)
-        print_header
-        usage
-        exit 0
-        ;;
-      *)
-        error "Unknown option: $1"
-        echo
-        usage
-        exit 1
-        ;;
+    --patch)
+      BUMP_TYPE="patch"
+      ;;
+    --minor)
+      BUMP_TYPE="minor"
+      ;;
+    --major)
+      BUMP_TYPE="major"
+      ;;
+    --dry-run)
+      DRY_RUN="true"
+      ;;
+    --init-remote)
+      INIT_REMOTE="true"
+      ;;
+    --help | -h)
+      print_header
+      usage
+      exit 0
+      ;;
+    *)
+      error "Unknown option: $1"
+      echo
+      usage
+      exit 1
+      ;;
     esac
     shift
   done
@@ -145,7 +145,7 @@ read_version() {
 
   if [[ ! -f "${version_path}" ]]; then
     warn "VERSION file not found in project root, creating one with 0.0.0"
-    echo "0.0.0" > "${version_path}"
+    echo "0.0.0" >"${version_path}"
   fi
 
   local raw
@@ -164,25 +164,25 @@ read_version() {
 
 compute_new_version() {
   case "${BUMP_TYPE}" in
-    patch)
-      NEW_MAJOR="${CURRENT_MAJOR}"
-      NEW_MINOR="${CURRENT_MINOR}"
-      NEW_PATCH=$((CURRENT_PATCH + 1))
-      ;;
-    minor)
-      NEW_MAJOR="${CURRENT_MAJOR}"
-      NEW_MINOR=$((CURRENT_MINOR + 1))
-      NEW_PATCH=0
-      ;;
-    major)
-      NEW_MAJOR=$((CURRENT_MAJOR + 1))
-      NEW_MINOR=0
-      NEW_PATCH=0
-      ;;
-    *)
-      error "Unknown bump type '${BUMP_TYPE}'"
-      exit 1
-      ;;
+  patch)
+    NEW_MAJOR="${CURRENT_MAJOR}"
+    NEW_MINOR="${CURRENT_MINOR}"
+    NEW_PATCH=$((CURRENT_PATCH + 1))
+    ;;
+  minor)
+    NEW_MAJOR="${CURRENT_MAJOR}"
+    NEW_MINOR=$((CURRENT_MINOR + 1))
+    NEW_PATCH=0
+    ;;
+  major)
+    NEW_MAJOR=$((CURRENT_MAJOR + 1))
+    NEW_MINOR=0
+    NEW_PATCH=0
+    ;;
+  *)
+    error "Unknown bump type '${BUMP_TYPE}'"
+    exit 1
+    ;;
   esac
 
   NEW_VERSION="${NEW_MAJOR}.${NEW_MINOR}.${NEW_PATCH}"
@@ -204,7 +204,7 @@ ensure_clean_or_warn() {
 
 update_version_file() {
   local version_path="${PROJECT_ROOT}/${VERSION_FILE}"
-  echo "${NEW_VERSION}" > "${version_path}"
+  echo "${NEW_VERSION}" >"${version_path}"
 }
 
 has_origin_remote() {
